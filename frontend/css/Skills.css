@@ -1,0 +1,328 @@
+/** @format */
+
+.ta-mode-screen.ta-skills-screen {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  justify-content: flex-start;
+  padding: 0.9rem 1rem 1.15rem;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.ta-skills-header {
+  margin-bottom: 0.7rem;
+}
+
+.ta-skills-header .ta-divider {
+  margin-top: 0.55rem;
+}
+
+.ta-skills-subtitle {
+  margin: 0.45rem auto 0;
+  max-width: 640px;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--text-muted, #5a635d);
+}
+
+.ta-skills-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ta-status-pill {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-slate, #3d4349);
+  color: var(--text-ivory, #f6f5f0);
+  border: 1px solid rgba(246, 245, 240, 0.16);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ta-status-pill.is-ready {
+  border-color: var(--gold-primary, #c49324);
+  color: var(--gold-light, #e2bd59);
+  box-shadow: 0 0 0 1px rgba(196, 147, 36, 0.45);
+}
+
+.ta-status-pill.is-p2.is-ready {
+  border-color: #c95b4b;
+  color: #ffd6cf;
+  box-shadow: 0 0 0 1px rgba(201, 91, 75, 0.45);
+}
+
+/* Full-width compact layout */
+.ta-mode-screen .ta-menu--skills {
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.ta-mode-screen .ta-menu--skills.is-vs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* SkillPool container */
+.ta-mode-screen .ta-menu--skills > section,
+.ta-mode-screen .skill-pool {
+  width: 100%;
+  background: var(--surface-card, rgba(247, 248, 244, 0.72));
+  border: 1px solid var(--border-subtle, rgba(61, 67, 73, 0.28));
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+  box-shadow: 0 8px 20px rgba(31, 38, 36, 0.09);
+}
+
+.ta-mode-screen .ta-menu--skills h3,
+.ta-mode-screen .skill-pool-title {
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-subtle, rgba(61, 67, 73, 0.22));
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-ink, #2c322f);
+}
+
+/* Pokemon-card grid & click spin */
+.ta-mode-screen .ta-menu--skills .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 0.65rem;
+  perspective: 900px;
+}
+
+.ta-mode-screen .ta-menu--skills .skill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.6rem;
+  background: linear-gradient(
+    160deg,
+    rgba(226, 189, 89, 0.14) 0%,
+    rgba(61, 67, 73, 0.98) 28%,
+    #34393e 100%
+  );
+  color: var(--text-ivory, #f6f5f0);
+  border: 2px solid rgba(196, 147, 36, 0.45);
+  border-radius: 11px;
+  cursor: pointer;
+  text-align: left;
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 18px rgba(11, 14, 20, 0.18);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 140ms ease;
+}
+
+.ta-mode-screen .ta-menu--skills .skill:hover:not(:disabled),
+.ta-mode-screen .ta-menu--skills .skill:focus-visible:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--gold-light, #e2bd59);
+  box-shadow: 0 12px 24px rgba(11, 14, 20, 0.26);
+  outline: none;
+}
+
+.ta-mode-screen .ta-menu--skills .skill.on,
+.ta-mode-screen .ta-menu--skills .skill[aria-pressed="true"] {
+  background: linear-gradient(
+    180deg,
+    rgba(226, 189, 89, 0.16) 0%,
+    #485058 100%
+  );
+  border-color: var(--gold-light, #e2bd59);
+  box-shadow:
+    0 0 0 2px var(--gold-primary, #c49324),
+    0 12px 24px rgba(196, 147, 36, 0.25);
+}
+
+.ta-mode-screen .ta-menu--skills .skill:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ta-mode-screen .ta-menu--skills .skill.is-spin {
+  animation: ta-card-spin 520ms cubic-bezier(0.22, 0.8, 0.36, 1);
+}
+
+@keyframes ta-card-spin {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  45% {
+    transform: rotateY(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotateY(360deg) scale(1);
+  }
+}
+
+/* Full-bleed Pokemon card artwork */
+.ta-mode-screen .ta-menu--skills .skill-icon-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 122px;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(226, 189, 89, 0.4);
+  background: #2c322f;
+}
+
+.ta-mode-screen .ta-menu--skills .skill-icon-wrap > *,
+.ta-mode-screen .ta-menu--skills .skill-icon-wrap svg,
+.ta-mode-screen .ta-menu--skills .skill-icon-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.ta-mode-screen .ta-menu--skills .skill-name {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--gold-light, #e2bd59);
+  padding-right: 3.6rem;
+}
+
+.ta-mode-screen .ta-menu--skills .skill-desc {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: rgba(246, 245, 240, 0.85);
+}
+
+.ta-mode-screen .ta-menu--skills .skill-slot {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-style: normal;
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  background: var(--gold-primary, #c49324);
+  color: var(--text-ink, #2c322f);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ta-mode-screen .ta-menu--skills .chosen {
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  background: var(--bg-slate, #3d4349);
+  color: var(--text-ivory, #f6f5f0);
+  border: 1px solid rgba(246, 245, 240, 0.14);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* Compact footer actions */
+.ta-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ta-page-actions .ta-back-btn {
+  margin-top: 0;
+  min-width: 150px;
+  padding: 0.55rem 1.15rem;
+}
+
+.ta-page-actions .ta-continue-btn {
+  background: var(--bg-slate, #3d4349);
+  color: var(--text-ivory, #f6f5f0);
+  border-color: var(--gold-primary, #c49324);
+}
+
+.ta-page-actions .ta-continue-btn:disabled,
+.ta-page-actions .ta-continue-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 960px) {
+  .ta-mode-screen .ta-menu--skills.is-vs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .ta-mode-screen.ta-skills-screen {
+    padding: 0.7rem 0.65rem 1rem;
+  }
+
+  .ta-mode-screen .ta-menu--skills .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ta-page-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .ta-page-actions .ta-back-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-mode-screen .ta-menu--skills .skill,
+  .ta-mode-screen .ta-menu--skills .skill.is-spin,
+  .ta-page-actions .ta-back-btn {
+    animation: none;
+    transition: none;
+  }
+}

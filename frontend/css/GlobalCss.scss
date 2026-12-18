@@ -1,0 +1,17 @@
+:root {
+  // Base & surfaces (sampled gikan sa BackgroundImage.jpg — misty sage-stone & olive slate)
+  --bg-obsidian: #e1e7e5; // cool misty sage base (center of the screenshot, dili puthaw/white)
+  --bg-slate: #555a48; // dark olive-slate (from the corner pixel blocks, para sa menu bars)
+  --surface-card: rgba(243, 246, 242, 0.72); // frosted pale sage para sa mode cards
+
+  // Accents (muted khaki-olive — walay tinuod nga gold sa image, this keeps the pop role)
+  --gold-primary: #8f8553; // dry-grass khaki, mo-pop sa light BG ug dark slate
+  --gold-light: #c0b78a; // warm highlight / hover border
+  --gold-dim: rgba(143, 133, 83, 0.22);
+
+  // Typography & borders
+  --text-ivory: #f1f3ec; // crisp pale sage text para sa dark slate buttons
+  --text-ink: #4b5041; // dark olive-charcoal para sa light BG/cards
+  --text-muted: #6f7665; // muted olive-gray
+  --border-subtle: rgba(85, 90, 72, 0.28);
+}

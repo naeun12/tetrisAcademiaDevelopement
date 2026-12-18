@@ -1,0 +1,188 @@
+/** @format */
+
+.ta-mode-screen.ta-ft-screen {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  justify-content: center;
+  padding: 1.5rem 1.25rem 2rem;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.ta-ft-header {
+  margin-bottom: 1.15rem;
+}
+
+.ta-mode-screen .ta-menu--ft {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  background: var(--surface-card, rgba(247, 248, 244, 0.72));
+  border: 1px solid var(--border-subtle, rgba(61, 67, 73, 0.28));
+  border-radius: 12px;
+  padding: 1.25rem;
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+  box-shadow: 0 12px 28px rgba(31, 38, 36, 0.1);
+}
+
+.ta-mode-screen .fts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.ta-mode-screen .fts .ta-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  background: var(--bg-slate, #3d4349);
+  color: var(--text-ivory, #f6f5f0);
+  border: 1.5px solid rgba(246, 245, 240, 0.16);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ta-mode-screen .fts .ta-card:hover,
+.ta-mode-screen .fts .ta-card:focus-visible {
+  background: #485058;
+  border-color: var(--gold-primary, #c49324);
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.ta-mode-screen .fts .ta-card.on,
+.ta-mode-screen .fts .ta-card[aria-pressed="true"] {
+  background: linear-gradient(
+    180deg,
+    rgba(226, 189, 89, 0.18) 0%,
+    #485058 100%
+  );
+  border-color: var(--gold-light, #e2bd59);
+  box-shadow:
+    0 0 0 2px var(--gold-primary, #c49324),
+    0 10px 22px rgba(196, 147, 36, 0.22);
+}
+
+.ta-mode-screen .fts .ta-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.5rem;
+  border-radius: 5px;
+  background: rgba(11, 14, 20, 0.34);
+  border: 1px solid rgba(226, 189, 89, 0.35);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--gold-light, #e2bd59);
+}
+
+.ta-mode-screen .fts .ta-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+}
+
+.ta-mode-screen .fts .ta-card-label {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--gold-light, #e2bd59);
+}
+
+.ta-mode-screen .fts .ta-card-tag {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.76rem;
+  color: rgba(246, 245, 240, 0.84);
+}
+
+.ta-mode-screen .fts .ta-arrow {
+  align-self: flex-end;
+  margin-top: auto;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-light, #e2bd59);
+}
+
+.ta-mode-screen .hero {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--bg-slate, #3d4349);
+  color: var(--gold-light, #e2bd59);
+  border: 1px solid var(--gold-primary, #c49324);
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ta-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.ta-page-actions .ta-back-btn {
+  margin-top: 0;
+  min-width: 165px;
+}
+
+.ta-page-actions .ta-continue-btn {
+  background: var(--bg-slate, #3d4349);
+  color: var(--text-ivory, #f6f5f0);
+  border-color: var(--gold-primary, #c49324);
+}
+
+.ta-page-actions .ta-continue-btn:disabled,
+.ta-page-actions .ta-continue-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 540px) {
+  .ta-mode-screen.ta-ft-screen {
+    padding: 1rem 0.85rem 1.5rem;
+  }
+
+  .ta-mode-screen .fts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ta-page-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .ta-page-actions .ta-back-btn {
+    width: 100%;
+  }
+}

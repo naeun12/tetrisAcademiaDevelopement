@@ -1,0 +1,440 @@
+/** @format */
+
+.arena.ta-arena {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.92);
+}
+
+/* Fullscreen Board / Canvas Stage */
+.ta-arena .ta-canvas-frame {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #0b0e14;
+  border: none;
+  box-shadow: none;
+}
+
+.ta-arena canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: fill;
+}
+
+/* Pause / Round-Over Banner */
+.ta-arena .ta-arena-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(5px);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.ta-arena .ta-overlay-tag {
+  padding: 0.5rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--gold-light, #e2bd59),
+    var(--gold-primary, #c49324)
+  );
+  color: var(--text-ink, #2c322f);
+  font-family: "Georgia", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.42);
+}
+
+/* Floating Top Action Bar */
+.ta-arena .ta-arena-controls {
+  position: absolute;
+  top: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.32rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(226, 189, 89, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.ta-arena .ta-ctrl-btn {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 245, 240, 0.22);
+  background: rgba(61, 67, 73, 0.88);
+  color: var(--text-ivory, #f6f5f0);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.ta-arena .ta-ctrl-btn:hover,
+.ta-arena .ta-ctrl-btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--gold-light, #e2bd59);
+  outline: none;
+}
+
+.ta-arena .ta-ctrl-btn.is-primary {
+  background: linear-gradient(
+    135deg,
+    var(--gold-light, #e2bd59),
+    var(--gold-primary, #c49324)
+  );
+  color: var(--text-ink, #2c322f);
+  border-color: rgba(246, 245, 240, 0.45);
+}
+
+.ta-arena .ta-ctrl-btn.is-accent {
+  border-color: rgba(226, 189, 89, 0.65);
+  color: var(--gold-light, #e2bd59);
+}
+
+/* Floating Bottom Touch / Pointer Pad */
+.ta-arena .pads {
+  position: absolute;
+  left: 50%;
+  bottom: 0.65rem;
+  transform: translateX(-50%);
+  z-index: 25;
+  width: auto;
+  max-width: calc(100% - 1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.6rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(246, 245, 240, 0.18);
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+.ta-arena .pads button {
+  min-width: 52px;
+  height: 40px;
+  padding: 0 0.68rem;
+  border-radius: 9px;
+  border: 1px solid rgba(246, 245, 240, 0.2);
+  background: rgba(61, 67, 73, 0.88);
+  color: var(--text-ivory, #f6f5f0);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition:
+    transform 80ms ease,
+    border-color 80ms ease,
+    background-color 80ms ease;
+}
+
+.ta-arena .pads button:active {
+  transform: scale(0.94);
+  background: #485058;
+  border-color: var(--gold-light, #e2bd59);
+}
+
+.ta-arena .pads button[data-action="s1"],
+.ta-arena .pads button[data-action="s2"] {
+  border-color: rgba(226, 189, 89, 0.48);
+  color: var(--gold-light, #e2bd59);
+}
+
+.ta-arena .pads button[data-action="ult"],
+.ta-arena .pads button[data-action="surge"],
+.ta-arena .pads button[data-action="block"] {
+  background: linear-gradient(
+    135deg,
+    rgba(196, 147, 36, 0.34),
+    rgba(61, 67, 73, 0.94)
+  );
+  border-color: var(--gold-primary, #c49324);
+  color: var(--gold-light, #e2bd59);
+}
+
+@media (max-width: 640px) {
+  .ta-arena .ta-arena-controls {
+    top: 0.4rem;
+    width: calc(100% - 0.8rem);
+    border-radius: 14px;
+  }
+
+  .ta-arena .pads {
+    bottom: 0.4rem;
+    width: calc(100% - 0.8rem);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .ta-arena .pads button {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+  }
+}
+
+/* =====================================
+   SKILL ACTIVATION CARD
+===================================== */
+/** @format */
+
+.ta-canvas-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.ta-skill-card-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  perspective: 1200px;
+}
+
+.ta-skill-card {
+  --skill-color: #c5a45e;
+  --skill-glow: rgba(197, 164, 94, 0.35);
+
+  position: relative;
+  width: min(300px, 75%);
+  min-height: 245px;
+  padding: 20px;
+  overflow: hidden;
+  text-align: center;
+  color: #f4efe3;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--skill-color) 20%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(145deg, rgba(34, 40, 52, 0.98), rgba(12, 16, 24, 0.98));
+  border: 1px solid var(--skill-color);
+  border-radius: 18px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow:
+    0 0 38px var(--skill-glow),
+    0 22px 48px rgba(8, 12, 20, 0.65),
+    inset 0 0 30px rgba(255, 255, 255, 0.04);
+  animation: skillCardSpinEnter 2.35s cubic-bezier(0.22, 0.85, 0.32, 1) both;
+}
+
+.ta-skill-card::before {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    color-mix(in srgb, var(--skill-color) 22%, rgba(255, 255, 255, 0.14)) 50%,
+    transparent 65%
+  );
+  transform: translateX(-65%) rotate(12deg);
+  animation: skillCardShine 1.35s cubic-bezier(0.2, 0.8, 0.25, 1) 0.38s both;
+  pointer-events: none;
+}
+
+.ta-skill-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--skill-color) 32%, transparent);
+  pointer-events: none;
+}
+
+.ta-skill-card-top,
+.ta-skill-card-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--skill-color);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ta-skill-card-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 22px auto 12px;
+  font-size: 42px;
+  background: var(--skill-glow);
+  border: 1px solid var(--skill-color);
+  border-radius: 50%;
+  box-shadow:
+    0 0 26px var(--skill-glow),
+    inset 0 0 14px rgba(255, 255, 255, 0.12);
+}
+
+.ta-skill-card h2 {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0;
+  color: var(--skill-color);
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px var(--skill-glow);
+}
+
+.ta-skill-card p {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0 20px;
+  color: #d5d0c4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ta-skill-card-bottom {
+  justify-content: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 9px;
+}
+
+.ta-skill-attack {
+  --skill-color: #ff6476;
+  --skill-glow: rgba(255, 65, 90, 0.35);
+}
+
+.ta-skill-control {
+  --skill-color: #b58cff;
+  --skill-glow: rgba(181, 140, 255, 0.35);
+}
+
+.ta-skill-defense {
+  --skill-color: #55baff;
+  --skill-glow: rgba(85, 186, 255, 0.35);
+}
+
+.ta-skill-utility {
+  --skill-color: #c18cff;
+  --skill-glow: rgba(193, 140, 255, 0.35);
+}
+
+.ta-skill-power {
+  --skill-color: #ffad55;
+  --skill-glow: rgba(255, 173, 85, 0.35);
+}
+
+.ta-skill-ice {
+  --skill-color: #75e3ff;
+  --skill-glow: rgba(117, 227, 255, 0.4);
+}
+
+.ta-skill-dark {
+  --skill-color: #a99bff;
+  --skill-glow: rgba(100, 70, 255, 0.4);
+}
+
+.ta-skill-earth {
+  --skill-color: #e49b5d;
+  --skill-glow: rgba(228, 155, 93, 0.4);
+}
+
+@keyframes skillCardSpinEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.62) rotateY(-195deg) rotateZ(-6deg);
+  }
+
+  26% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05) rotateY(8deg) rotateZ(1deg);
+  }
+
+  36% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateY(0deg) rotateZ(0deg);
+  }
+
+  74% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.01) rotateY(0deg) rotateZ(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.86) rotateY(32deg) rotateZ(4deg);
+  }
+}
+
+@keyframes skillCardShine {
+  0% {
+    transform: translateX(-65%) rotate(12deg);
+  }
+
+  100% {
+    transform: translateX(135%) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-skill-card,
+  .ta-skill-card::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,190 @@
+/** @format */
+
+.ta-flow {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.9rem 1rem 1.4rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  background: transparent;
+}
+
+/* Stepper Bar */
+.ta-flow .steps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.42rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  border-radius: 999px;
+  background: rgba(61, 67, 73, 0.86);
+  border: 1px solid rgba(246, 245, 240, 0.16);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+}
+
+.ta-flow .steps li {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 245, 240, 0.62);
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ta-flow .steps li.done {
+  color: var(--text-ivory, #f6f5f0);
+  background: rgba(247, 248, 244, 0.1);
+  border-color: rgba(226, 189, 89, 0.32);
+}
+
+.ta-flow .steps li.now {
+  color: var(--text-ink, #2c322f);
+  background: linear-gradient(
+    135deg,
+    var(--gold-light, #e2bd59),
+    var(--gold-primary, #c49324)
+  );
+  border-color: rgba(246, 245, 240, 0.45);
+  box-shadow: 0 4px 14px rgba(196, 147, 36, 0.32);
+}
+
+/* Screen Heading */
+.ta-flow .ta-flow-title {
+  margin: 0;
+  text-align: center;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-light, #e2bd59);
+  text-shadow: 0 2px 14px rgba(15, 23, 42, 0.35);
+}
+
+/* Body Container */
+.ta-flow .ta-flow-body {
+  width: 100%;
+  background: var(--surface-card, rgba(247, 248, 244, 0.12));
+  border: 1px solid var(--border-subtle, rgba(246, 245, 240, 0.16));
+  border-radius: 16px;
+  padding: 1rem;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 16px 34px rgba(15, 23, 42, 0.2),
+    inset 0 1px 0 rgba(246, 245, 240, 0.1);
+}
+
+/* Footer Buttons */
+.ta-flow footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ta-flow footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  padding: 0.68rem 1.35rem;
+  border-radius: 999px;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid rgba(246, 245, 240, 0.22);
+  background: rgba(61, 67, 73, 0.9);
+  color: var(--text-ivory, #f6f5f0);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+.ta-flow footer button:hover:not(:disabled),
+.ta-flow footer button:focus-visible:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--gold-light, #e2bd59);
+  outline: none;
+}
+
+.ta-flow footer button.cta {
+  background: linear-gradient(
+    135deg,
+    var(--gold-light, #e2bd59),
+    var(--gold-primary, #c49324)
+  );
+  color: var(--text-ink, #2c322f);
+  border-color: rgba(246, 245, 240, 0.45);
+  box-shadow: 0 10px 24px rgba(196, 147, 36, 0.28);
+}
+
+.ta-flow footer button:disabled,
+.ta-flow footer button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .ta-flow {
+    padding: 0.7rem 0.65rem 1.15rem;
+  }
+
+  .ta-flow .steps {
+    width: 100%;
+    border-radius: 14px;
+  }
+
+  .ta-flow .ta-flow-body {
+    padding: 0.75rem;
+    border-radius: 12px;
+  }
+
+  .ta-flow footer {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .ta-flow footer button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-flow .steps li,
+  .ta-flow footer button {
+    transition: none;
+  }
+}

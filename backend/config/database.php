@@ -1,0 +1,4 @@
+<?php
+function db(bool $fresh=false):PDO{static $pdo;if($fresh)$pdo=null;return $pdo??=new PDO('mysql:host='.env('DB_HOST','127.0.0.1').';port='.env('DB_PORT','3306').';dbname='.env('DB_NAME','riftstack').';charset=utf8mb4',env('DB_USER','riftstack'),env('DB_PASS',''),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);}
+/** Run $fn(PDO) in a transaction, retrying once on deadlock and reconnecting if the server went away. */
+function tx(callable $fn){for($i=0;;$i++){try{$d=db();$d->beginTransaction();$r=$fn($d);$d->commit();return $r;}catch(Throwable $e){try{if(db()->inTransaction())db()->rollBack();}catch(Throwable){db(true);}if($i<1&&(str_contains($e->getMessage(),'Deadlock')||str_contains($e->getMessage(),'gone away'))){db(true);continue;}throw $e;}}}
