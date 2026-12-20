@@ -6,12 +6,23 @@ import "../../css/Modepage.css";
 const MODES = [
   { key: "bot", label: "VS Bot", tag: "Duel an AI tactician", shape: "T" },
   { key: "solo", label: "Solo", tag: "Standard academic run", shape: "L" },
+  {
+    key: "sprint",
+    label: "40 Lines",
+    tag: "Clear 40 lines, fastest time",
+    shape: "I",
+  },
   { key: "survival", label: "Survival", tag: "Endurance trial", shape: "Z" },
   { key: "practice", label: "Practice", tag: "Ungraded sandbox", shape: "O" },
 ];
 
-export default function ModePage({ go, setMode }) {
+export default function ModePage({ go, setMode, onSprint }) {
   const handleSelect = (mode) => {
+    if (mode === "sprint") {
+      onSprint();
+      return;
+    }
+
     setMode(mode);
     go(mode === "bot" ? "diff" : "char");
   };
@@ -31,7 +42,7 @@ export default function ModePage({ go, setMode }) {
           <button
             key={key}
             type='button'
-            className='ta-card'
+            className='ta-card rs-container'
             onClick={() => handleSelect(key)}>
             <span className='ta-glyph' aria-hidden='true'>
               {shape}

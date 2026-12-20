@@ -1,7 +1,10 @@
 /** @format */
 
 body {
-  background-image: url("/BackgroundImage.jpg");
+  background-image:
+    linear-gradient(rgba(85, 90, 72, 0.35), rgba(85, 90, 72, 0.35)),
+    url("/BackgroundImage.jpg");
+
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;

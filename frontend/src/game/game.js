@@ -7,7 +7,7 @@ import { S, keys, io, G, setG, save } from "./state.js";
 
 import { player, spawn } from "./player.js";
 import { hold, move, turn, drop } from "./movement.js";
-import { skill, block } from "./skills.js";
+import { skill, block } from "./skills/index.js";
 import { surge } from "./combat.js";
 import { update } from "./update.js";
 
@@ -59,13 +59,19 @@ export function start(mode, next) {
   setG(g);
 
   // PLAYER
-  g.me = player(CH[S.ch].n, CH[S.ch].c, S.ch);
+  // 40 Lines uses a fixed neutral setup: no character choice, skills or ultimate.
+  const sprint = mode === "sprint";
+  const ch = sprint ? 0 : S.ch;
 
-  g.me.order = [...(S.skills || [])];
-  g.me.ult = S.ult;
+  g.me = sprint
+    ? player("Player", "#35e0c2", ch)
+    : player(CH[ch].n, CH[ch].c, ch);
+
+  g.me.order = sprint ? [] : [...(S.skills || [])];
+  g.me.ult = sprint ? null : S.ult;
 
   // SECOND CHANCE: enabled only if selected
-  g.me.extraLife = g.me.ult === "secondChance";
+  g.me.extraLife = !sprint && g.me.ult === "secondChance";
 
   // OPPONENT
   g.foe = mode === "bot" ? player(CH[S.foe].n, CH[S.foe].c, S.foe) : null;
@@ -99,7 +105,7 @@ export function tick(dt) {
   update(dt);
 
   if (G.over) {
-    const i = G.over === "VICTORY" ? 0 : 1;
+    const i = G.over === "VICTORY" || G.over === "COMPLETE" ? 0 : 1;
 
     if (G.foe) {
       G.wins[i]++;
@@ -124,6 +130,14 @@ export function input(a) {
 
   const p = G.me;
 
+  // No skills, ultimates, Surge or Block in 40 Lines (keyboard, touch and AI paths all end here).
+  if (
+    G.mode === "sprint" &&
+    ["s1", "s2", "ult", "surge", "block"].includes(a)
+  ) {
+    return;
+  }
+
   if (a === "left" || a === "right") {
     G.das = G.arr = 0;
     move(p, a === "left" ? -1 : 1, 0);
@@ -147,6 +161,8 @@ export function input(a) {
     surge(p);
   } else if (a === "block") {
     block(p);
+  } else if (a === "doubleDamage") {
+    skill(p, 4);
   }
 }
 

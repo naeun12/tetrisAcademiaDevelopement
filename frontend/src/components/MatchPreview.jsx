@@ -24,7 +24,7 @@ function Side({ who, sideClass, character, skills, ultimate, showUltimate }) {
 
   return (
     <article
-      className={`panel ${sideClass}`}
+      className={`panel  ${sideClass}`}
       style={{ "--c": c.c }}
       aria-label={`${who} loadout`}>
       <header className='side-head'>

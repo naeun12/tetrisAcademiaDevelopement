@@ -44,6 +44,7 @@ export const KEYS = {
   ult: "KeyR",
   surge: "KeyF",
   block: "KeyG",
+  doubleDamage: "KeyP",
 };
 export const KEYS2 = {
   left: "",

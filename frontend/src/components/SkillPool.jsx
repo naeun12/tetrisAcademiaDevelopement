@@ -15,10 +15,10 @@ export default function SkillPool({ selected = [], title, onToggle }) {
   };
 
   return (
-    <section className='skill-pool'>
+    <section className=' rs-container '>
       <h3 className='skill-pool-title'>{title}</h3>
 
-      <div className='grid'>
+      <div className='grid rs-container'>
         {SKILLS.map((s, j) => {
           const slot = safeSelected.indexOf(j);
           const isOn = slot >= 0;

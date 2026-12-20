@@ -32,7 +32,7 @@ export default function SkillsPage({
           it.
         </p>
 
-        <div className='ta-skills-status' aria-live='polite'>
+        <div className='ta-skills-status ' aria-live='polite'>
           <span
             className={`ta-status-pill ${playerSkills.length === 2 ? "is-ready" : ""}`}>
             You: {playerSkills.length} / 2
@@ -47,7 +47,7 @@ export default function SkillsPage({
       </header>
 
       <div
-        className={`ta-menu ta-menu--skills ${bot ? "is-vs" : "is-solo"}`}
+        className={`ta-menu ta-menu--skills  ${bot ? "is-vs" : "is-solo"}`}
         role='region'
         aria-label='Universal skills selection'>
         <SkillPool

@@ -20,47 +20,69 @@ function FighterShowcase({ side, label, index, badgeClass }) {
 
   return (
     <aside
-      className={`tk-showcase tk-showcase--${side}`}
+      className={`tk-showcase   tk-showcase--${side}`}
       style={{ "--c": fighter?.c || "var(--gold-primary, #c49324)" }}
       aria-label={`${label} showcase`}>
-      <div className='tk-showcase-top'>
-        <span className={`tk-slot-badge ${badgeClass}`}>{label}</span>
-        {fighter && (
-          <button
-            type='button'
-            className='tk-voice-btn'
-            onClick={() => preview(index)}
-            aria-label={`Preview voice for ${fighter.n}`}>
-            🔊 Voice
-          </button>
-        )}
-      </div>
-
       <div className='tk-showcase-portrait'>
-        {fighter ? (
-          <Portrait i={index} />
-        ) : (
-          <span className='tk-empty-mark' aria-hidden='true'>
-            ?
-          </span>
-        )}
-      </div>
+        <div className='tk-showcase-top'>
+          <div className='tk-showcase-label'>
+            <span className={`tk-slot-badge ${badgeClass}`}>{label}</span>
+            <span className='tk-showcase-status'>
+              {fighter ? "FIGHTER SELECTED" : "AWAITING FIGHTER"}
+            </span>
+          </div>
 
-      <div className='tk-showcase-info'>
-        <h3 className='tk-fighter-name'>
-          {fighter ? fighter.n : "Awaiting Selection"}
-        </h3>
-        {fighter ? (
-          <>
-            <p className='tk-fighter-desc'>{fighter.d}</p>
-            <div className='tk-passive-box'>
-              <span className='tk-passive-title'>{passiveName}</span>
-              <p className='tk-passive-text'>{passiveDesc}</p>
+          {fighter && (
+            <button
+              type='button'
+              className='tk-voice-btn'
+              onClick={() => preview(index)}
+              aria-label={`Preview voice for ${fighter.n}`}>
+              <span aria-hidden='true'>🔊</span>
+              Voice
+            </button>
+          )}
+        </div>
+
+        <div className='tk-showcase-art'>
+          {fighter ? (
+            <Portrait i={index} />
+          ) : (
+            <div className='tk-empty-state'>
+              <span className='tk-empty-mark'>?</span>
+              <span>Select a fighter</span>
             </div>
-          </>
-        ) : (
-          <p className='tk-fighter-desc'>Select a fighter from the grid.</p>
-        )}
+          )}
+        </div>
+
+        <div className='tk-showcase-info '>
+          <div className='tk-showcase-heading'>
+            <span className='tk-showcase-eyebrow'>CHARACTER PROFILE</span>
+            <h3 className='tk-fighter-name'>
+              {fighter ? fighter.n : "Awaiting Selection"}
+            </h3>
+            {fighter && <span className='tk-fighter-role'>{fighter.role}</span>}
+          </div>
+
+          {fighter ? (
+            <>
+              <p className='tk-fighter-desc'>{fighter.d}</p>
+
+              <div className='tk-passive-box'>
+                <div className='tk-passive-heading'>
+                  <span className='tk-passive-indicator' />
+                  <span className='tk-passive-title'>{passiveName}</span>
+                  <span className='tk-passive-tag'>PASSIVE</span>
+                </div>
+                <p className='tk-passive-text'>{passiveDesc}</p>
+              </div>
+            </>
+          ) : (
+            <p className='tk-fighter-desc'>
+              Select a fighter from the character roster to view their profile.
+            </p>
+          )}
+        </div>
       </div>
     </aside>
   );
@@ -107,7 +129,7 @@ export default function CharacterSelectPage({
         <div className='ta-divider' aria-hidden='true' />
       </header>
 
-      <div className={`tk-stage ${bot ? "is-vs" : "is-solo"}`}>
+      <div className={`tk-stage  ${bot ? "is-vs" : "is-solo"}`}>
         <FighterShowcase
           side='left'
           label='P1'
@@ -115,7 +137,7 @@ export default function CharacterSelectPage({
           badgeClass='is-p1'
         />
 
-        <div className='tk-center-panel'>
+        <div className='tk-center-panel rs-container '>
           {bot && (
             <div
               className='tk-slot-tabs'

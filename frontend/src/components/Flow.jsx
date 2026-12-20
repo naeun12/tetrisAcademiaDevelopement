@@ -19,8 +19,8 @@ export default function Flow({
   const isLast = steps.length > 0 && n === steps.length - 1;
 
   return (
-    <section className='ta-flow' data-bot={bot ? "true" : "false"}>
-      <ol className='steps' aria-label='Setup steps'>
+    <section className='ta-flow rs-container' data-bot={bot ? "true" : "false"}>
+      <ol className='steps ' aria-label='Setup steps'>
         {steps.map((s, i) => {
           const isNow = i === n;
           const isDone = i < n;
@@ -28,7 +28,7 @@ export default function Flow({
           return (
             <li
               key={s}
-              className={isNow ? "now" : isDone ? "done" : ""}
+              className={isNow ? "now " : isDone ? "done" : ""}
               aria-current={isNow ? "step" : undefined}>
               {names[s] || s}
             </li>
@@ -38,7 +38,7 @@ export default function Flow({
 
       <h2 className='ta-flow-title'>{title}</h2>
 
-      <div className='ta-flow-body'>{body}</div>
+      <div className='ta-flow-body rs-container'>{body}</div>
 
       <footer>
         <button type='button' onClick={onBack}>

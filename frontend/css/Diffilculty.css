@@ -50,13 +50,6 @@
   );
 }
 
-.ta-menu {
-  width: 100%;
-  max-width: 460px;
-  display: grid;
-  gap: 0.85rem;
-}
-
 .ta-card {
   display: flex;
   align-items: center;
@@ -173,102 +166,4 @@
   border-color: var(--gold-primary, #c49324);
   background: var(--bg-slate, #3d4349);
   outline: none;
-}
-
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="easy"]
-  .ta-glyph {
-  color: #9fc5a8;
-  border-color: rgba(159, 197, 168, 0.45);
-  background: rgba(159, 197, 168, 0.14);
-}
-
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="easy"]:hover,
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="easy"]:focus-visible {
-  border-color: #9fc5a8;
-}
-
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="normal"]
-  .ta-glyph {
-  color: var(--gold-light, #e2bd59);
-  border-color: rgba(226, 189, 89, 0.45);
-  background: rgba(226, 189, 89, 0.14);
-}
-
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="normal"]:hover,
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="normal"]:focus-visible {
-  border-color: var(--gold-primary, #c49324);
-}
-
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="hard"]
-  .ta-glyph {
-  color: #e3a857;
-  border-color: rgba(227, 168, 87, 0.45);
-  background: rgba(227, 168, 87, 0.14);
-}
-
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="hard"]:hover,
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="hard"]:focus-visible {
-  border-color: #e3a857;
-}
-
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="expert"]
-  .ta-glyph {
-  color: #e07a6c;
-  border-color: rgba(224, 122, 108, 0.45);
-  background: rgba(224, 122, 108, 0.14);
-}
-
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="expert"]:hover,
-.ta-mode-screen[aria-labelledby="difficulty-heading"]
-  .ta-menu
-  .ta-card[data-diff="expert"]:focus-visible {
-  border-color: #e07a6c;
-}
-
-@media (max-width: 480px) {
-  .ta-mode-screen {
-    padding: 1.25rem;
-  }
-
-  .ta-menu {
-    max-width: 100%;
-  }
-
-  .ta-card {
-    padding: 0.85rem 1rem;
-  }
-
-  .ta-card-label {
-    font-size: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ta-card,
-  .ta-arrow,
-  .ta-back-btn {
-    transition: none;
-  }
 }

@@ -3,9 +3,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { G, S, keys, start, tick, input, drill } from "./game/game.js";
 import { render, setCtx } from "./render.js";
+import SprintPanel from "./components/SprintPanel.jsx";
 import "../css/Game.css";
 
-export default function Game({ onExit }) {
+export default function Game({ onExit, onModes }) {
   const ref = useRef();
   const [, draw] = useState(0);
 
@@ -126,21 +127,25 @@ export default function Game({ onExit }) {
 
               <p>{card.description}</p>
 
-              <div className='ta-skill-card-bottom'>RIFTSTACK ABILITY</div>
+              <div className='ta-skill-card-bottom'>
+                Tetris Academia ABILITY
+              </div>
             </div>
           </div>
         )}
 
-        {(G.paused || G.over) && (
-          <div className='ta-arena-overlay'>
-            <span className='ta-overlay-tag'>
-              {G.matchOver
-                ? "Match Complete"
-                : G.over
-                  ? "Round Over"
-                  : "Paused"}
-            </span>
-          </div>
+        {G.mode === "sprint" && (G.paused || G.over) && (
+          <SprintPanel
+            G={G}
+            S={S}
+            onResume={() => {
+              G.paused = false;
+            }}
+            onRetry={() => {
+              start("sprint");
+            }}
+            onModes={() => (onModes || onExit)()}
+          />
         )}
       </div>
     </div>

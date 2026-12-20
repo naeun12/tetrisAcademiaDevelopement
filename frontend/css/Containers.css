@@ -1,0 +1,218 @@
+/** @format */
+
+/* Dynamic, data-driven containers. Variables are written by src/containers.js from src/data/containerThemes.js.
+   Use class "rs-container" on any panel. The image is the element's own background, so it is clipped to the
+   rounded border box and grows with the content (no fixed heights). */
+
+:root {
+  --ct-image: none;
+  --ct-color: #f3f6f2;
+  --ct-overlay: rgba(247, 248, 241, 0.55);
+  --ct-border: rgba(255, 255, 255, 0.7);
+  --ct-radius: 20px;
+  --ct-shadow: 0 14px 34px rgba(85, 90, 72, 0.16);
+  --ct-ink: #343d32;
+  --ct-muted: #5d6857;
+}
+
+:root .rs-container {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  height: auto;
+  overflow: hidden;
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius);
+  box-shadow: var(--ct-shadow);
+  color: var(--ct-ink);
+  background-color: var(--ct-color);
+  background-image:
+    linear-gradient(var(--ct-overlay), var(--ct-overlay)), var(--ct-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  backdrop-filter: none;
+  /* re-map the app's text variables so existing text stays readable on dark themes */
+  --text-ink: var(--ct-ink);
+  --text-muted: var(--ct-muted);
+}
+
+:root .rs-container :where(h1, h2, h3, h4, p, label, small, span, li) {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- appearance picker (Customization > Containers) ---------- */
+.ct-picker {
+  display: grid;
+  gap: 18px;
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.ct-swatch {
+  display: grid;
+  align-content: end;
+  min-height: 84px;
+  padding: 10px 12px;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-width: 2px;
+  background-size: cover;
+  background-position: center;
+}
+
+.ct-swatch[aria-pressed="true"] {
+  outline: 3px solid #35e0c2;
+  outline-offset: 2px;
+}
+
+.ct-swatch small {
+  font-weight: 500;
+}
+
+.ct-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.ct-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ct-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ct-thumb {
+  width: 84px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  background-color: #cfd6c8;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ct-thumb[aria-pressed="true"] {
+  border-color: #35e0c2;
+}
+
+/* ---------- 40 Lines results / pause panel ---------- */
+.rs-sprint-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 8, 24, 0.62);
+}
+
+.rs-sprint-panel {
+  width: min(460px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 26px 30px;
+  text-align: center;
+}
+
+.rs-sprint-panel h2 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+
+.rs-sprint-time {
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-sprint-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #ffc857;
+  color: #3a2a00;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.rs-sprint-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 16px 0 20px;
+  text-align: left;
+}
+
+.rs-sprint-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.rs-sprint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rs-sprint-actions button {
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid var(--ct-border);
+  background: #35e0c2;
+  color: #0d231f;
+}
+
+.rs-sprint-actions button.secondary {
+  background: transparent;
+  color: inherit;
+}
+
+/* ---------- readability on any theme ---------- */
+/* Mode cards hard-code light text; follow the theme's text tone instead. */
+:root .ta-card.rs-container .ta-card-label,
+:root .ta-card.rs-container .ta-arrow {
+  color: var(--ct-ink);
+}
+
+:root .ta-card.rs-container .ta-card-tag {
+  color: var(--ct-muted);
+}
+
+/* Inner surfaces that keep their own light background must keep dark text, even inside a dark container. */
+:root .rs-container :is(.custom-tabs, .custom-option, .palette-card, .piece-color-card) {
+  --text-ink: #343d32;
+  --text-muted: #5d6857;
+  color: #343d32;
+}

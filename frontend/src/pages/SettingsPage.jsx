@@ -5,11 +5,12 @@ import React from "react";
 export default function SettingsPage({ go, children }) {
   return (
     <>
-      <h2>Settings</h2>
+      <div className='settings-header'>
+        <h2>Settings</h2>
+        <button onClick={() => go("menu")}>Back</button>
+      </div>
 
       <section className='settings'>{children}</section>
-
-      <button onClick={() => go("menu")}>Back</button>
     </>
   );
 }

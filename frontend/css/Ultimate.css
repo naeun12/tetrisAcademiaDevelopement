@@ -268,3 +268,47 @@
     transition: none;
   }
 }
+
+/* Ultimate artwork image */
+.ta-mode-screen .ult-art {
+  display: block;
+  width: 100%;
+  height: 170px;
+  min-height: 126px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  border: 1.5px solid rgba(226, 189, 89, 0.4);
+  box-sizing: border-box;
+  transition: transform 250ms ease;
+}
+
+.ta-mode-screen .ult-card:hover .ult-art {
+  transform: scale(1.025);
+}
+
+/* Demo animation window */
+.ta-mode-screen .ult-demo-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 126px;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(226, 189, 89, 0.4);
+  background: #2c322f;
+}
+
+.ta-mode-screen .ult-demo-wrap > *,
+.ta-mode-screen .ult-demo-wrap svg,
+.ta-mode-screen .ult-demo-wrap img,
+.ta-mode-screen .ult-demo-wrap video,
+.ta-mode-screen .ult-demo-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 25%;
+}

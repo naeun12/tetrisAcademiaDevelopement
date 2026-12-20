@@ -1,71 +1,160 @@
 /** @format */
 
+/* ========================================
+   CHARACTER SELECT SCREEN
+======================================== */
+
 .tk-select-screen.ta-mode-screen {
   width: 100%;
   max-width: 100%;
   min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
+
   padding: 1rem 0 1.25rem;
   box-sizing: border-box;
+
   background: transparent;
   overflow-x: clip;
 }
+
+/* ========================================
+   HEADER
+======================================== */
 
 .tk-header {
   margin-bottom: 0.85rem;
   padding: 0 1.5rem;
 }
 
+/* ========================================
+   MAIN STAGE
+======================================== */
+
 .tk-stage {
   width: 100%;
   max-width: 100%;
   flex: 1;
+
   display: grid;
   grid-template-columns: minmax(340px, 32vw) minmax(0, 1fr);
   gap: 0.85rem;
+
   padding: 0 0.85rem;
   align-items: stretch;
+
   box-sizing: border-box;
 }
 
 .tk-stage.is-vs {
-  grid-template-columns: minmax(320px, 28vw) minmax(0, 1fr) minmax(320px, 28vw);
+  grid-template-columns:
+    minmax(320px, 28vw)
+    minmax(0, 1fr)
+    minmax(320px, 28vw);
 }
 
-/* Full-height Side Showcase Panels */
+/* ========================================
+   CHARACTER SHOWCASE
+======================================== */
+
 .tk-showcase {
   display: flex;
   flex-direction: column;
+
+  min-width: 0;
   height: 100%;
-  background: var(--bg-slate, #3d4349);
-  color: var(--text-ivory, #f6f5f0);
-  border: 1px solid rgba(246, 245, 240, 0.16);
-  border-top: 4px solid var(--c, var(--gold-primary, #c49324));
-  border-radius: 10px;
-  padding: 1.15rem;
-  box-sizing: border-box;
-  box-shadow: 0 14px 32px rgba(11, 14, 20, 0.24);
+
+  padding: 0;
+  color: #f6f5f0;
 }
 
 .tk-showcase--right {
   text-align: right;
 }
 
+/* Main showcase card */
+
+.tk-showcase-portrait {
+  --showcase-accent: var(--c, #c49324);
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 20px;
+
+  background:
+    radial-gradient(
+      circle at 50% 20%,
+      color-mix(in srgb, var(--showcase-accent) 24%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #343b43, #20262d 75%);
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ========================================
+   SHOWCASE TOP SECTION
+======================================== */
+
 .tk-showcase-top {
+  position: relative;
+  z-index: 2;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+
+  gap: 12px;
+  padding: 16px 18px;
 }
 
 .tk-showcase--right .tk-showcase-top {
   flex-direction: row-reverse;
 }
 
+.tk-showcase-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tk-showcase-status,
+.tk-showcase-eyebrow {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+
+  color: rgba(255, 255, 255, 0.48);
+}
+
+/* Player badges */
+
 .tk-slot-badge {
+  display: inline-block;
+  width: fit-content;
+
   padding: 0.26rem 0.75rem;
+
   border-radius: 5px;
+
   font-family:
     system-ui,
     -apple-system,
@@ -86,163 +175,360 @@
   color: #fff8f5;
 }
 
+/* Voice button */
+
 .tk-voice-btn {
-  padding: 0.36rem 0.75rem;
-  background: rgba(247, 248, 244, 0.1);
-  color: var(--text-ivory, #f6f5f0);
-  border: 1px solid rgba(246, 245, 240, 0.2);
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 9px 14px;
+
+  border: 1px solid rgba(226, 189, 89, 0.4);
+  border-radius: 999px;
+
+  background: rgba(226, 189, 89, 0.1);
+  color: #f3d783;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.76rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.tk-voice-btn:hover,
+.tk-voice-btn:focus-visible {
+  background: rgba(226, 189, 89, 0.2);
+  border-color: #e2bd59;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* ========================================
+   CHARACTER ART
+======================================== */
+
+.tk-showcase-art {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: clamp(220px, 38vh, 360px);
+
+  flex-shrink: 0;
+  overflow: hidden;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.09),
+    transparent 70%
+  );
+}
+
+/* Bottom image fade */
+
+.tk-showcase-art::after {
+  content: "";
+
+  position: absolute;
+  inset: auto 0 0;
+
+  height: 65px;
+
+  pointer-events: none;
+
+  background: linear-gradient(transparent, #252c33);
+}
+
+/* Portrait wrapper */
+
+.tk-showcase-art > * {
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+}
+
+/* Portrait image */
+
+.tk-showcase-art img,
+.tk-showcase-art svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ========================================
+   EMPTY CHARACTER STATE
+======================================== */
+
+.tk-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  min-height: 220px;
+
+  color: rgba(255, 255, 255, 0.4);
+
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
   font-size: 0.78rem;
-  cursor: pointer;
-  transition:
-    background-color 140ms ease,
-    color 140ms ease;
-}
-
-.tk-voice-btn:hover,
-.tk-voice-btn:focus-visible {
-  background: var(--gold-light, #e2bd59);
-  color: var(--text-ink, #2c322f);
-  outline: none;
-}
-
-.tk-showcase-portrait {
-  position: relative;
-  width: 100%;
-  flex: 1;
-  min-height: 290px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem;
-  border-radius: 10px;
-  overflow: hidden;
-  background: radial-gradient(
-    circle at 50% 35%,
-    color-mix(in srgb, var(--c) 38%, transparent),
-    rgba(11, 14, 20, 0.65) 78%
-  );
-  border: 1px solid rgba(246, 245, 240, 0.14);
-}
-
-.tk-showcase-portrait > *,
-.tk-showcase-portrait svg,
-.tk-showcase-portrait img {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
 }
 
 .tk-empty-mark {
-  font-family: "Georgia", serif;
-  font-size: 4.5rem;
-  font-weight: 700;
-  color: rgba(246, 245, 240, 0.28);
+  width: 64px;
+  height: 64px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+
+  color: rgba(255, 255, 255, 0.4);
+
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: 300;
 }
 
+/* ========================================
+   CHARACTER INFORMATION
+======================================== */
+
 .tk-showcase-info {
-  margin-top: 0.9rem;
+  position: relative;
+  z-index: 1;
+
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 10px;
+
+  padding: 18px;
+}
+
+.tk-showcase-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 5px;
+}
+
+.tk-showcase--right .tk-showcase-heading {
+  align-items: flex-end;
 }
 
 .tk-fighter-name {
   margin: 0;
-  font-family: "Georgia", "Times New Roman", serif;
-  font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--gold-light, #e2bd59);
+
+  color: #f3d783;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+
+  letter-spacing: -0.035em;
+}
+
+.tk-fighter-role {
+  display: inline-block;
+
+  padding: 4px 10px;
+
+  border: 1px solid rgba(226, 189, 89, 0.3);
+  border-radius: 999px;
+
+  color: #e2bd59;
+  background: rgba(226, 189, 89, 0.09);
+
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .tk-fighter-desc {
-  margin: 0;
+  margin: 4px 0 8px;
+
+  color: rgba(246, 245, 240, 0.7);
+
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+/* ========================================
+   PASSIVE ABILITY
+======================================== */
+
+.tk-passive-box {
+  padding: 14px 15px;
+
+  border: 1px solid rgba(226, 189, 89, 0.2);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.tk-passive-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tk-passive-indicator {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #e2bd59;
+
+  box-shadow: 0 0 10px rgba(226, 189, 89, 0.7);
+}
+
+.tk-passive-title {
+  color: #f3d783;
+
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
   font-size: 0.88rem;
-  line-height: 1.4;
-  color: rgba(246, 245, 240, 0.88);
+  font-weight: 800;
 }
 
-.tk-passive-box {
-  margin-top: 0.35rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid rgba(246, 245, 240, 0.16);
-}
+.tk-passive-tag {
+  margin-left: auto;
 
-.tk-passive-title {
-  display: block;
+  color: rgba(255, 255, 255, 0.4);
+
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.59rem;
   font-weight: 800;
+
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--c, var(--gold-light, #e2bd59));
-  margin-bottom: 0.2rem;
 }
 
 .tk-passive-text {
-  margin: 0;
+  margin: 9px 0 0;
+
+  color: rgba(246, 245, 240, 0.76);
+
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
-  font-size: 0.8rem;
-  line-height: 1.38;
-  color: rgba(246, 245, 240, 0.76);
+  font-size: 0.77rem;
+  line-height: 1.6;
 }
 
-/* Center Roster Grid */
+/* ========================================
+   CENTER ROSTER PANEL
+======================================== */
+
 .tk-center-panel {
   display: flex;
   flex-direction: column;
+
+  min-width: 0;
   gap: 0.9rem;
+
+  padding: 1.1rem;
+
   background: var(--gold-dim);
   border: 1px solid var(--border-subtle, rgba(61, 67, 73, 0.28));
   border-radius: 10px;
-  padding: 1.1rem;
+
   backdrop-filter: blur(8px);
 }
+
+/* ========================================
+   PLAYER SLOT TABS
+======================================== */
 
 .tk-slot-tabs {
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 0.75rem;
 }
 
 .tk-slot-tab {
   padding: 0.45rem 1.05rem;
+
   border-radius: 6px;
+
   background: var(--bg-slate, #3d4349);
   color: var(--text-ivory, #f6f5f0);
+
   border: 1px solid rgba(246, 245, 240, 0.16);
+
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
+
   letter-spacing: 0.08em;
   text-transform: uppercase;
+
   cursor: pointer;
   opacity: 0.68;
+
   transition:
     opacity 140ms ease,
     border-color 140ms ease,
     transform 140ms ease;
+}
+
+.tk-slot-tab:hover {
+  opacity: 0.9;
 }
 
 .tk-slot-tab.is-active {
@@ -261,33 +547,50 @@
 }
 
 .tk-vs-divider {
-  font-family: "Georgia", serif;
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.16em;
   color: var(--text-ink, #2c322f);
+
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
 }
+
+/* ========================================
+   CHARACTER ROSTER GRID
+======================================== */
 
 .tk-grid {
   display: grid;
+
   grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+
   gap: 0.65rem;
   align-content: start;
 }
 
+/* Character tile */
+
 .tk-tile {
   position: relative;
+
   display: flex;
   flex-direction: column;
   align-items: center;
+
   gap: 0.4rem;
   padding: 0.5rem;
+
   background: var(--bg-slate, #3d4349);
   color: var(--text-ivory, #f6f5f0);
+
   border: 2px solid rgba(246, 245, 240, 0.16);
   border-bottom: 3px solid var(--c, var(--gold-primary, #c49324));
+
   border-radius: 8px;
+
   cursor: pointer;
+
   transition:
     transform 130ms ease,
     border-color 130ms ease,
@@ -303,11 +606,13 @@
 
 .tk-tile.is-p1 {
   border-color: var(--gold-primary, #c49324);
+
   box-shadow: 0 0 0 2px rgba(196, 147, 36, 0.55);
 }
 
 .tk-tile.is-p2 {
   border-color: #c95b4b;
+
   box-shadow: 0 0 0 2px rgba(201, 91, 75, 0.55);
 }
 
@@ -317,47 +622,78 @@
     0 0 0 4px #c95b4b;
 }
 
+/* Tile portrait */
+
 .tk-tile-portrait {
   width: 100%;
   aspect-ratio: 1 / 1;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   padding: 0.25rem;
+
   border-radius: 6px;
   overflow: hidden;
+
   background: rgba(11, 14, 20, 0.35);
 }
 
-.tk-tile-portrait > *,
-.tk-tile-portrait svg,
-.tk-tile-portrait img {
+.tk-tile-portrait > * {
   width: 100%;
   height: 100%;
+
   max-width: 100%;
   max-height: 100%;
+
   object-fit: contain;
 }
 
+.tk-tile-portrait img,
+.tk-tile-portrait svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Tile name */
+
 .tk-tile-name {
+  width: 100%;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--text-ivory, #f6f5f0);
+
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
+
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  width: 100%;
 }
+
+/* ========================================
+   PLAYER INDICATORS
+======================================== */
 
 .tk-tag {
   position: absolute;
   top: 0.32rem;
+
   padding: 0.12rem 0.42rem;
+
   border-radius: 4px;
+
   font-family:
     system-ui,
     -apple-system,
@@ -369,24 +705,31 @@
 
 .tk-tag--p1 {
   left: 0.32rem;
+
   background: var(--gold-primary, #c49324);
   color: var(--text-ink, #2c322f);
 }
 
 .tk-tag--p2 {
   right: 0.32rem;
+
   background: #c95b4b;
   color: #fff8f5;
 }
 
-/* Footer actions */
+/* ========================================
+   FOOTER ACTIONS
+======================================== */
+
 .ta-page-actions {
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 1rem;
   margin-top: 1rem;
   padding: 0 1.5rem;
+
   flex-wrap: wrap;
 }
 
@@ -398,6 +741,7 @@
 .ta-page-actions .ta-continue-btn {
   background: var(--bg-slate, #3d4349);
   color: var(--text-ivory, #f6f5f0);
+
   border-color: var(--gold-primary, #c49324);
 }
 
@@ -408,13 +752,21 @@
   transform: none;
 }
 
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
 @media (max-width: 1040px) {
   .tk-stage,
   .tk-stage.is-vs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tk-showcase {
+    height: auto;
+  }
+
+  .tk-showcase-portrait {
     height: auto;
   }
 
@@ -424,5 +776,72 @@
 
   .tk-showcase--right .tk-showcase-top {
     flex-direction: row;
+  }
+
+  .tk-showcase--right .tk-showcase-heading {
+    align-items: flex-start;
+  }
+
+  .tk-showcase-art {
+    height: 300px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 540px) {
+  .tk-select-screen.ta-mode-screen {
+    padding-top: 0.75rem;
+  }
+
+  .tk-header {
+    padding: 0 1rem;
+  }
+
+  .tk-stage {
+    gap: 0.75rem;
+    padding: 0 0.65rem;
+  }
+
+  .tk-center-panel {
+    padding: 0.75rem;
+  }
+
+  .tk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 0.55rem;
+  }
+
+  .tk-showcase-top {
+    padding: 13px;
+  }
+
+  .tk-showcase-art {
+    height: 250px;
+  }
+
+  .tk-showcase-info {
+    padding: 15px;
+  }
+
+  .tk-fighter-name {
+    font-size: 1.5rem;
+  }
+
+  .tk-voice-btn {
+    padding: 8px 11px;
+    font-size: 0.7rem;
+  }
+
+  .ta-page-actions {
+    gap: 0.65rem;
+    padding: 0 0.75rem;
+  }
+
+  .ta-page-actions .ta-back-btn {
+    min-width: 130px;
   }
 }

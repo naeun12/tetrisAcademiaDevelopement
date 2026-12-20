@@ -5,7 +5,7 @@ import { hits } from "../rules.js";
 import { G, S, R, bx, io, save, isActionDown, SURGE } from "./state.js";
 import { height, topout } from "./player.js";
 import { move, drop } from "./movement.js";
-import { block, skill } from "./skills.js";
+import { block, skill } from "./skills/index.js";
 import { lockPiece } from "./board.js";
 import { attack, hurt, land, surge } from "./combat.js";
 import { botStep } from "./bot.js";
@@ -75,11 +75,13 @@ export function update(dt) {
           900 *
             Math.pow(
               0.86,
-              G.mode == "solo"
-                ? p.lines / 10
-                : G.mode == "survival"
-                  ? G.wave - 1
-                  : G.t / 30000,
+              G.mode == "sprint"
+                ? 0
+                : G.mode == "solo"
+                  ? p.lines / 10
+                  : G.mode == "survival"
+                    ? G.wave - 1
+                    : G.t / 30000,
             ),
         );
 
@@ -198,18 +200,32 @@ export function update(dt) {
     }
   }
 
+  p.maxCombo = Math.max(p.maxCombo || 0, p.combo);
+
   if (p.dead) {
     G.over = f ? "DEFEAT" : "GAME OVER";
   } else if (f && f.dead) {
     G.over = "VICTORY";
+  } else if (G.mode === "sprint" && p.lines >= 40) {
+    G.over = "COMPLETE";
   }
 
   if (G.over) {
+    if (G.mode === "sprint" && G.over === "COMPLETE") {
+      G.sprintTime = G.t;
+
+      if (!S.bestSprint || G.t < S.bestSprint) {
+        S.bestSprint = Math.round(G.t);
+        G.newBest = true;
+        save();
+      }
+    }
+
     if (G.mode == "solo" && p.score > S.best) {
       S.best = p.score;
       save();
     }
 
-    io.fx("gameover");
+    io.fx(G.over === "COMPLETE" ? "victory" : "gameover");
   }
 }

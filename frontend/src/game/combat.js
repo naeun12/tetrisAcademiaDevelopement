@@ -3,19 +3,14 @@
 import { G, S, R, io, play } from "./state.js";
 import { gain, say } from "./board.js";
 import { topout } from "./player.js";
+import { consumeSurge } from "./skills/character/chuknak/surge.js";
+import { isDoubleDamageActive } from "./skills/character/Daomingsi/doubleDamage.js";
 export function attack(from, to, d) {
   if (!to || to.dead || d <= 0) return;
 
-  // DOUBLE DAMAGE: 10 attacks
-  if (from && from.doubleDamage > 0) {
+  // DAOMINGSI - DOUBLE DAMAGE
+  if (from && from.ch === 2 && isDoubleDamageActive(from)) {
     d *= 2;
-    from.doubleDamage--;
-
-    if (from.doubleDamage === 0) {
-      say(from, "DOUBLE DAMAGE ENDED!");
-    } else {
-      say(from, "DOUBLE DAMAGE x2 (" + from.doubleDamage + " LEFT)");
-    }
   }
 
   if (to.guard > 0) {
@@ -37,16 +32,6 @@ export function attack(from, to, d) {
   }
 
   say(to, "INCOMING +" + d);
-}
-
-export function toss(p, n) {
-  if (!p || p.dead || n <= 0) return;
-
-  const foe = p == G.me ? G.foe : G.me;
-
-  if (foe) {
-    attack(p, foe, n);
-  }
 }
 
 export function hurt(p, d) {
@@ -104,9 +89,10 @@ export function land(p, n) {
   hurt(p, d);
 }
 export function surge(p) {
+  if (G.mode === "sprint") return;
   if (!p || p.dead || G.over || G.paused) return;
 
-  const damage = p.stack || 0;
+  const damage = consumeSurge(p);
 
   if (damage <= 0) {
     if (p === G.me) say(p, "NO STACK DAMAGE!");
@@ -116,10 +102,8 @@ export function surge(p) {
   const foe = p === G.me ? G.foe : G.me;
   if (!foe) return;
 
-  p.stack = 0;
   p.surgeT = 1500;
 
-  // Send garbage using the normal attack system
   attack(p, foe, damage);
 
   say(p, damage + " STACK DAMAGE SENT!");

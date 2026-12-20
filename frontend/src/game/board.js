@@ -11,6 +11,8 @@ export function say(p, m) {
 }
 
 export function gain(p, e) {
+  if (G.mode === "sprint") return;
+
   if (p.act <= 0) {
     const was = p.energy;
     p.energy = Math.min(100, p.energy + e);
@@ -39,6 +41,11 @@ export function lockPiece(p) {
   p.b = res.b;
 
   p.times.push(G.t);
+
+  // run statistics (used by the 40 Lines results screen)
+  p.pieces = (p.pieces || 0) + 1;
+  if (res.spin && t == 2) p.tspins = (p.tspins || 0) + 1;
+  if (l === 4) p.tetrises = (p.tetrises || 0) + 1;
 
   while (p.times[0] < G.t - 10000) {
     p.times.shift();

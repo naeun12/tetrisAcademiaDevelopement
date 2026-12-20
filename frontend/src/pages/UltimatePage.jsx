@@ -36,7 +36,7 @@ export default function UltimatePage({
       </header>
 
       <div
-        className='ta-menu ta-menu--ult is-vs'
+        className='ta-menu ta-menu--ult is-vs  '
         role='region'
         aria-label='Ultimate ability selection'>
         <UltimatePick

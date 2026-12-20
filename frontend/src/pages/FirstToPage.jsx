@@ -26,7 +26,7 @@ export default function FirstToPage({
       </header>
 
       <div
-        className='ta-menu ta-menu--ft'
+        className='ta-menu ta-menu--ft rs-container'
         role='region'
         aria-label='Match length'>
         <div className='fts' role='group' aria-label='First to options'>

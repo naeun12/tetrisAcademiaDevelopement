@@ -8,6 +8,7 @@ import { PALS, KEYS, KEYS2, PRESETS } from "./settings.js";
 import { SFX, play, testVoice } from "./audio.js";
 
 import Game from "./Game.jsx";
+import { applyContainerTheme } from "./containers.js";
 import Online from "./Online.jsx";
 import Leaderboards from "./Leaderboards.jsx";
 
@@ -23,6 +24,8 @@ import SkillsPage from "./pages/SkillsPage.jsx";
 import UltimatePage from "./pages/UltimatePage.jsx";
 import FirstToPage from "./pages/FirstToPage.jsx";
 import MatchPreviewPage from "./pages/MatchPreviewPage.jsx";
+import SettingsContent from "./pages/SettingsContent.jsx";
+import CustomizationContent from "./pages/CustomizationContent.jsx";
 export default function App() {
   const [screen, go] = useState("menu");
   const [, set] = useState(0);
@@ -33,6 +36,11 @@ export default function App() {
   const up = (o) => {
     Object.assign(S, o);
     io.save();
+
+    if ("containerTheme" in o || "containerOverrides" in o) {
+      applyContainerTheme(S);
+    }
+
     set((n) => n + 1);
   };
 
@@ -193,13 +201,24 @@ export default function App() {
   };
 
   if (screen === "game") {
-    return <Game onExit={() => go("menu")} />;
+    return <Game onExit={() => go("menu")} onModes={() => go("modes")} />;
   }
 
   const pages = {
     menu: () => <HomePage go={go} />,
 
-    modes: () => <ModePage go={go} setMode={setMode} />,
+    modes: () => (
+      <ModePage
+        go={go}
+        setMode={setMode}
+        onSprint={() => {
+          setMode("sprint");
+          document.activeElement?.blur();
+          start("sprint");
+          go("game");
+        }}
+      />
+    ),
 
     diff: () => (
       <DifficultyPage
@@ -298,151 +317,35 @@ export default function App() {
     ),
 
     custom: () => (
-      <CustomizationPage go={go}>
-        <div className='card'>
-          {Choice("theme", ["Rift", "Aurora", "Horizon", "Forge"])}
-
-          <div className='row'>
-            {Object.keys(PALS).map((n) => (
-              <button
-                key={n}
-                className={S.palette === n ? "on" : ""}
-                onClick={() => up({ palette: n, colors: [...PALS[n]] })}>
-                {n}
-              </button>
-            ))}
-          </div>
-
-          <div className='row'>
-            {S.colors.map((v, i) => (
-              <input
-                key={i}
-                type='color'
-                aria-label={"IOTSZJL"[i] + " color"}
-                value={v}
-                onChange={(e) =>
-                  up({
-                    colors: S.colors.map((o, j) =>
-                      j === i ? e.target.value : o,
-                    ),
-                  })
-                }
-              />
-            ))}
-          </div>
-
-          {Choice("style", ["gradient", "flat", "neon", "bevel", "stripes"])}
-          {Choice("ghost", ["outline", "dashed", "faded", "off"])}
-          {Choice("grid", ["lines", "dots", "none"])}
-
-          {Color("board", "Board color")}
-          {Color("border", "Border color")}
-
-          {Range("glow", "Glow", 0, 24)}
-          {Flag("anim", "Animated background")}
-        </div>
+      <CustomizationPage go={go} S={S}>
+        <CustomizationContent
+          Choice={Choice}
+          Color={Color}
+          Range={Range}
+          Flag={Flag}
+          PALS={PALS}
+          S={S}
+          up={up}
+        />
       </CustomizationPage>
     ),
 
     settings: () => (
       <SettingsPage go={go}>
-        <div className='card'>
-          <h2>Controls</h2>
-
-          {Object.keys(KEYS).map((a) => (
-            <label key={a}>
-              {a}
-
-              <button onClick={() => setBind(a)}>
-                {bind === a
-                  ? "Press key... (Shift + key = Secondary)"
-                  : `${S.keys[a] || "Unbound"} / ${S.keys2?.[a] || "Unbound"}`}
-              </button>
-            </label>
-          ))}
-
-          <button
-            onClick={() =>
-              up({
-                keys: { ...KEYS },
-                keys2: { ...KEYS2 },
-              })
-            }>
-            Reset keys
-          </button>
-        </div>
-
-        <div className='card'>
-          <h2>Handling</h2>
-
-          <div className='row'>
-            {Object.entries(PRESETS).map(([n, [das, arr, sdf]]) => (
-              <button key={n} onClick={() => up({ das, arr, sdf })}>
-                {n}
-              </button>
-            ))}
-          </div>
-
-          {Range("das", "Move delay ms", 40, 300)}
-          {Range("arr", "Repeat rate ms", 0, 100, 5)}
-          {Range("sdf", "Soft drop ms per row", 5, 100, 5)}
-
-          {Flag("shake", "Screen shake")}
-          {Flag("particles", "Particles")}
-          {Flag("showHold", "Show hold")}
-
-          {Range("nextN", "Next pieces", 0, 5)}
-          {Flag("fps", "FPS counter")}
-        </div>
-
-        <div className='card'>
-          <h2>Audio</h2>
-
-          {Range("vol", "Master volume", 0, 1, 0.1)}
-          {Range("mv", "Music volume", 0, 1, 0.1)}
-          {Range("sv", "Sound effects volume", 0, 1, 0.1)}
-          {Range("av1", "Character announcer volume", 0, 1, 0.1)}
-          {Range("av2", "Opponent announcer volume", 0, 1, 0.1)}
-          {Range("cd", "Voice cooldown ms", 0, 2000, 100)}
-
-          {Flag("sfx", "Sound effects")}
-          {Flag("music", "Background music")}
-          {Flag("vo1", "Character voices")}
-          {Flag("vo2", "Opponent voices")}
-          {Flag("tts", "Speech fallback if a clip is missing")}
-
-          <div className='row'>
-            <button onClick={() => testVoice(S.ch, true)}>
-              Test my announcer
-            </button>
-
-            <button onClick={() => testVoice(S.foe, false)}>
-              Test opponent announcer
-            </button>
-          </div>
-
-          {Object.entries(SFX).map(([k, v]) => (
-            <label key={k}>
-              <span>
-                <input
-                  type='checkbox'
-                  checked={S.snd[k] !== false}
-                  onChange={(e) =>
-                    up({
-                      snd: {
-                        ...S.snd,
-                        [k]: e.target.checked,
-                      },
-                    })
-                  }
-                />{" "}
-                {v[0]}
-              </span>
-
-              <button onClick={() => play(k)}>Play</button>
-            </label>
-          ))}
-        </div>
+        <SettingsContent
+          KEYS={KEYS}
+          KEYS2={KEYS2}
+          PRESETS={PRESETS}
+          S={S}
+          SFX={SFX}
+          bind={bind}
+          setBind={setBind}
+          up={up}
+          Range={Range}
+          Flag={Flag}
+          testVoice={testVoice}
+          play={play}
+        />
       </SettingsPage>
     ),
   };

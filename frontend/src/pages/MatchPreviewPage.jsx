@@ -36,11 +36,11 @@ export default function MatchPreviewPage({
   const modeLabel = typeof mode === "string" ? mode.trim() : "";
 
   return (
-    <div className='ta-preview-wrap'>
+    <div className='ta-preview-wrap '>
       <Flow
         title='Match preview'
         body={
-          <div className='ta-preview-body'>
+          <div className='ta-preview-body '>
             {(modeLabel || isBot) && (
               <div className='ta-preview-meta'>
                 {modeLabel && <span className='ta-meta-chip'>{modeLabel}</span>}

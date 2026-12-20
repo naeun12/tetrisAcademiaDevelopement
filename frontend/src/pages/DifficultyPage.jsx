@@ -53,7 +53,7 @@ export default function DifficultyPage({ go, setDifficulty, selected }) {
           <button
             key={key}
             type='button'
-            className={`ta-card ${selected === key ? "active" : ""}`}
+            className={`ta-card rs-container ${selected === key ? "active" : ""}`}
             aria-pressed={selected === key}
             onClick={() => handleSelect(key)}>
             <span className='ta-glyph' aria-hidden='true'>

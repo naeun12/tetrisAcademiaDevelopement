@@ -1,0 +1,662 @@
+/** @format */
+
+/* =========================================================
+   PAGE SHELL
+   Full-screen, no page scroll on desktop. Only the LEFT
+   column scrolls; the RIGHT preview stays put.
+   ========================================================= */
+
+.customization-page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  color: var(--text-ink);
+  box-sizing: border-box;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.customization-page *,
+.customization-page *::before,
+.customization-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.customization-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  margin: 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle, rgba(85, 90, 72, 0.28));
+  box-sizing: border-box;
+}
+
+.custom-eyebrow {
+  display: block;
+  color: var(--gold-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 2px;
+}
+
+.customization-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--bg-slate-dark);
+}
+
+.customization-header p {
+  display: none;
+}
+
+.custom-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-slate);
+  color: var(--text-ivory);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.custom-back:hover {
+  background: var(--bg-slate-dark);
+  border-color: var(--gold-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* =========================================================
+   MAIN SPLIT LAYOUT
+   minmax(0, …) stops wide children from forcing horizontal
+   overflow. min-height: 0 lets the columns shrink so their
+   own overflow rules can work.
+   ========================================================= */
+
+.customization-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  margin: 30px;
+}
+
+/* =========================================================
+   LEFT: IMAGE-BACKED CUSTOMIZATION CONTAINER
+   panel.jpg covers this whole column. The column itself is
+   the scroll viewport, so the image stays fixed to the
+   container while the controls scroll over it.
+   ========================================================= */
+
+.customization-left {
+  margin: 10px;
+  border-radius: 20px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 28px 36px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(192, 183, 138, 0.22),
+      transparent 55%
+    ),
+    var(--gold-dim, rgba(243, 246, 242, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 14px 34px rgba(85, 90, 72, 0.16);
+
+  /* subtle scrollbar (Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(67, 72, 56, 0.35) transparent;
+}
+
+/* Frosted content surface so text stays readable over the image.
+   Grows naturally with its content; never clipped. */
+.custom-panel {
+  width: 100%;
+
+  min-height: 0;
+  margin: 100px auto;
+  padding: 32px;
+
+  box-shadow: var(--shadow-soft);
+}
+
+/* =========================================================
+   RIGHT: PERSISTENT LIVE PREVIEW
+   ========================================================= */
+
+.customization-right {
+  margin: 10px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 32px;
+  overflow: hidden;
+}
+
+.preview-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* The stage: takes all remaining height and centers the board. */
+.preview-canvas {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* object-fit keeps the board's proportions: it scales to fit,
+   never stretches. */
+.preview-board {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.preview-description {
+  flex-shrink: 0;
+  margin: 14px 0 0;
+  color: rgba(244, 246, 239, 0.65);
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================================
+   TABS (stay visible while the sections scroll)
+   ========================================================= */
+
+.custom-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(236, 240, 232, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 6px 16px rgba(30, 36, 24, 0.08);
+}
+
+.custom-tab {
+  min-height: 64px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.custom-tab:hover {
+  color: var(--bg-slate-dark);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.custom-tab.active {
+  background: var(--bg-slate);
+  color: var(--text-ivory);
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.tab-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* =========================================================
+   TAB CONTENT: sections extend naturally, no fixed heights
+   ========================================================= */
+
+.custom-tab-content {
+  padding: 28px 0 8px;
+  animation: customFade 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes customFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-heading {
+  margin-bottom: 24px;
+}
+
+.custom-heading h3 {
+  margin: 0 0 6px;
+  color: var(--bg-slate-dark);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.custom-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.custom-group {
+  margin-bottom: 32px;
+}
+
+.custom-group:last-child {
+  margin-bottom: 0;
+}
+
+.custom-group > label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   OPTION CARDS
+   ========================================================= */
+
+.custom-option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  gap: 12px;
+}
+
+.custom-option {
+  position: relative;
+  min-height: 92px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--surface-card);
+  color: var(--text-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.custom-option:hover {
+  border-color: var(--gold-primary);
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.custom-option.selected {
+  background: var(--bg-slate);
+  color: var(--text-ivory);
+  border: 1.5px solid var(--gold-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.option-indicator {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(67, 72, 56, 0.08);
+  color: transparent;
+  font-size: 11px;
+  font-weight: 900;
+  transition: all 0.2s ease;
+}
+
+.custom-option.selected .option-indicator {
+  background: var(--gold-primary);
+  color: var(--text-ivory);
+}
+
+/* =========================================================
+   COLORS & PALETTES
+   ========================================================= */
+
+.custom-color-grid,
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.piece-color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.piece-color-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--surface-card);
+  transition: 0.2s ease;
+}
+
+.piece-color-card:hover {
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.piece-name {
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--bg-slate-dark);
+}
+
+.piece-color-card input {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.piece-color-card small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.palette-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--surface-card);
+  color: var(--text-ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.palette-card:hover {
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.palette-card.selected {
+  border: 1.5px solid var(--gold-primary);
+  background: var(--gold-dim);
+}
+
+.palette-preview {
+  display: flex;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.palette-preview span {
+  flex: 1;
+}
+
+.palette-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: var(--gold-primary);
+}
+
+/* =========================================================
+   SUBTLE SCROLLBAR (WebKit / Blink)
+   ========================================================= */
+
+.customization-left::-webkit-scrollbar {
+  width: 8px;
+}
+
+.customization-left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.customization-left::-webkit-scrollbar-thumb {
+  background: rgba(67, 72, 56, 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.customization-left::-webkit-scrollbar-thumb:hover {
+  background: rgba(67, 72, 56, 0.5);
+  background-clip: padding-box;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Narrow desktops / large tablets: give the controls more room */
+@media (max-width: 1180px) {
+  .customization-layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .customization-left {
+    padding: 24px;
+  }
+
+  .customization-right {
+    padding: 20px;
+  }
+
+  .piece-color-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Stack: customization above, preview below. The page scrolls. */
+@media (max-width: 900px) {
+  .customization-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .customization-layout {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  .customization-left {
+    height: auto;
+    overflow: visible;
+    padding: 20px;
+  }
+
+  .custom-panel {
+    max-width: none;
+  }
+
+  /* tabs stick to the viewport top instead of the old scroller */
+  .custom-tabs {
+    top: 0;
+  }
+
+  .customization-right {
+    height: auto;
+    min-height: 560px;
+    border-left: none;
+    border-top: 1px solid var(--gold-primary);
+  }
+
+  .preview-canvas {
+    min-height: 420px;
+  }
+
+  .preview-board {
+    height: auto;
+    max-height: 70vh;
+  }
+}
+
+@media (max-width: 550px) {
+  .customization-header {
+    height: 68px;
+    padding: 0 16px;
+  }
+
+  .customization-header h2 {
+    font-size: 18px;
+  }
+
+  .custom-back {
+    padding: 8px 14px;
+  }
+
+  .customization-left {
+    padding: 14px;
+  }
+
+  .custom-panel {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .custom-tabs {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .custom-tab {
+    min-height: 56px;
+    font-size: 10px;
+  }
+
+  .custom-option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .piece-color-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .custom-color-grid,
+  .palette-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .customization-right {
+    padding: 16px;
+    min-height: 480px;
+  }
+}
+
+/* Short desktop screens (e.g. 1366×768 laptops) */
+@media (min-width: 901px) and (max-height: 760px) {
+  .customization-header {
+    height: 64px;
+  }
+
+  .custom-panel {
+    padding: 24px;
+  }
+
+  .custom-tab {
+    min-height: 56px;
+  }
+
+  .preview-canvas {
+    padding: 14px;
+  }
+}

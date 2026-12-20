@@ -35,7 +35,7 @@ export default function HomePage({ go }) {
             <button
               key={item.id}
               onClick={() => go(item.id)}
-              className={`academy-btn ${item.primary ? "academy-btn-primary" : ""}`}>
+              className={`academy-btn rs-container ${item.primary ? "academy-btn-primary" : ""}`}>
               <span className='btn-text'>{item.label}</span>
               <span className='btn-arrow'>→</span>
             </button>

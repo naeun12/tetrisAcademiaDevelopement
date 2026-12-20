@@ -4,7 +4,7 @@ import { SH, hits, rotate, place, damage } from "../rules.js";
 import { G, R } from "./state.js";
 import { height, spawn, topout } from "./player.js";
 import { hold, move, turn, drop } from "./movement.js";
-import { block, skill } from "./skills.js";
+import { block, skill } from "./skills/index.js";
 import { surge } from "./combat.js";
 
 export function search(b, start) {
