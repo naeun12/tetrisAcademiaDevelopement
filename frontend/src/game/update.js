@@ -34,6 +34,8 @@ export function update(dt) {
       "brk",
       "block",
       "bcd",
+      "doubleDamageT",
+      "doubleDamageCD",
       "frozen",
       "blackout",
       "earthquake",

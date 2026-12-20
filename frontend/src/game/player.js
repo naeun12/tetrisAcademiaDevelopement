@@ -52,6 +52,8 @@ export function player(name, color, ch, bot = null) {
     hpDealt: 0,
     block: 0,
     bcd: 0,
+    doubleDamageT: 0,
+    doubleDamageCD: 0,
     frozen: 0,
     blackout: 0,
     earthquake: 0,
