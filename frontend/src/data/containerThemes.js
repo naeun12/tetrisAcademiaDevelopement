@@ -1,32 +1,19 @@
 /** @format */
 
-//
-/** @format */
-
 /*
- * Container appearance data.
- * GitHub Pages compatible image paths.
+ * Container appearance data. Everything visual about a panel lives here, so adding a design means adding
+ * one object (and, if needed, one image in /public/containers). No CSS edits required.
+ *
+ * Theme fields: id, name, image (an id from CONTAINER_IMAGES), color (base color behind the image),
+ * overlay {color, opacity} (tint between image and content, keeps text readable), border, radius (px),
+ * shadow, tone ("light" = dark text, "dark" = light text).
  */
-
-const BASE = import.meta.env.BASE_URL;
 
 export const CONTAINER_IMAGES = [
   { id: "none", name: "None", src: null },
-  {
-    id: "sage",
-    name: "Sage paper",
-    src: `${BASE}containers/sage.jpg`,
-  },
-  {
-    id: "christmas",
-    name: "Christmas",
-    src: `${BASE}containers/christmas.jpg`,
-  },
-  {
-    id: "summer",
-    name: "Summer",
-    src: `${BASE}containers/summer.jpg`,
-  },
+  { id: "sage", name: "Sage paper", src: "/containers/sage.jpg" },
+  { id: "christmas", name: "Christmas", src: "/containers/christmas.jpg" },
+  { id: "summer", name: "Summer", src: "/containers/summer.jpg" },
 ];
 
 export const CONTAINER_THEMES = [

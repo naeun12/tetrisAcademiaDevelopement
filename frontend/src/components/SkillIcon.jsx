@@ -3,12 +3,14 @@
 import React from "react";
 import { SKILLS } from "../characters.js";
 
+const BASE = import.meta.env.BASE_URL;
+
 const ICON = [
-  "/skills/LineStrike.jpeg",
-  "/skills/HoldLock.jpeg",
-  "/skills/DamageShield.jpeg",
-  "/skills/BoardUndo.jpeg",
-  "/skills/DoubleDamage.jpeg",
+  `${BASE}skills/LineStrike.jpeg`,
+  `${BASE}skills/HoldLock.jpeg`,
+  `${BASE}skills/DamageShield.jpeg`,
+  `${BASE}skills/BoardUndo.jpeg`,
+  `${BASE}skills/DoubleDamage.jpeg`,
 ];
 
 export default function SkillIcon({ index }) {
